@@ -1,0 +1,8 @@
+# Credenciais e configuracoes locais (nunca versionar)
+.env
+.env.*
+*.pem
+
+# Sistema
+.DS_Store
+Thumbs.db
