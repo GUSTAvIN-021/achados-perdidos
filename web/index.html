@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados e Perdidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Achados e Perdidos</h1>
+    <p>Sistema web da APD3 · PostgreSQL no Supabase</p>
+    <nav>
+      <button class="tab ativo" data-aba="objetos">Objetos</button>
+      <button class="tab" data-aba="usuarios">Usuários</button>
+      <button class="tab" data-aba="locais">Locais</button>
+      <button class="tab" data-aba="consultas">Consultas (SELECT)</button>
+      <button class="tab" data-aba="integridade">Integridade (FK)</button>
+    </nav>
+  </header>
+
+  <div id="aviso" class="aviso oculto"></div>
+
+  <main>
+    <!-- ============ OBJETOS ============ -->
+    <section id="aba-objetos" class="aba">
+      <div class="barra">
+        <h2>Objetos</h2>
+        <button id="btn-novo-objeto" class="primario">+ Novo objeto</button>
+      </div>
+      <form id="form-busca" class="busca">
+        <strong>Pesquisar (RF07):</strong>
+        <input id="busca-nome" placeholder="Nome do objeto">
+        <select id="busca-local"><option value="">Todos os locais</option></select>
+        <select id="busca-status">
+          <option value="">Todos os status</option>
+          <option>PERDIDO</option><option>ENCONTRADO</option><option>DEVOLVIDO</option>
+        </select>
+        <button type="submit">Buscar</button>
+        <button type="button" id="btn-limpar-busca">Limpar</button>
+      </form>
+      <div id="tabela-objetos"></div>
+    </section>
+
+    <!-- ============ USUARIOS ============ -->
+    <section id="aba-usuarios" class="aba oculto">
+      <div class="barra">
+        <h2>Usuários</h2>
+        <button id="btn-novo-usuario" class="primario">+ Novo usuário</button>
+      </div>
+      <div id="tabela-usuarios"></div>
+    </section>
+
+    <!-- ============ LOCAIS ============ -->
+    <section id="aba-locais" class="aba oculto">
+      <div class="barra">
+        <h2>Locais</h2>
+        <button id="btn-novo-local" class="primario">+ Novo local</button>
+      </div>
+      <div id="tabela-locais"></div>
+    </section>
+
+    <!-- ============ CONSULTAS ============ -->
+    <section id="aba-consultas" class="aba oculto">
+      <h2>Consultas da APD3 (database/05_select)</h2>
+      <p class="dica">Cada botão executa a view criada em <code>database/07_app_views.sql</code>, que tem o mesmo SQL do script da pasta 05_select.</p>
+      <div id="botoes-consultas" class="botoes"></div>
+      <div id="consulta-info"></div>
+      <pre id="consulta-sql" class="oculto"></pre>
+      <div id="consulta-resultado"></div>
+    </section>
+
+    <!-- ============ INTEGRIDADE ============ -->
+    <section id="aba-integridade" class="aba oculto">
+      <h2>Regras de integridade referencial</h2>
+      <p class="dica">As FKs de <code>objeto</code> usam <code>ON UPDATE CASCADE</code> e <code>ON DELETE RESTRICT</code>.</p>
+
+      <div class="cartao">
+        <h3>1) ON UPDATE CASCADE: mudar o ID de um local</h3>
+        <p>Os objetos daquele local passam a apontar para o novo ID automaticamente.</p>
+        <div class="linha">
+          <select id="cascade-local"></select>
+          <input id="cascade-novo-id" type="number" min="1" placeholder="Novo ID (ex.: 100)">
+          <button id="btn-cascade" class="primario">Alterar ID</button>
+        </div>
+        <div id="cascade-resultado"></div>
+      </div>
+
+      <div class="cartao">
+        <h3>2) ON DELETE RESTRICT: excluir um usuário que tem objetos</h3>
+        <p>O banco bloqueia a exclusão para preservar o histórico de ocorrências.</p>
+        <div class="linha">
+          <select id="restrict-usuario"></select>
+          <button id="btn-restrict" class="perigo">Tentar excluir</button>
+        </div>
+        <div id="restrict-resultado"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Formulario generico (usado para objeto, usuario e local) -->
+  <dialog id="dialogo">
+    <form id="form-dialogo" method="dialog">
+      <h3 id="dialogo-titulo"></h3>
+      <div id="dialogo-campos"></div>
+      <p id="dialogo-erro" class="erro"></p>
+      <div class="acoes">
+        <button type="button" id="dialogo-cancelar">Cancelar</button>
+        <button type="submit" class="primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

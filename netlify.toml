@@ -1,0 +1,7 @@
+# Deploy no Netlify a partir do GitHub.
+# A chave NAO fica no repositorio: o Netlify gera o web/config.js no deploy
+# a partir das variaveis de ambiente SUPABASE_URL e SUPABASE_ANON_KEY
+# (Site configuration > Environment variables).
+[build]
+  publish = "web"
+  command = '''printf 'window.APP_CONFIG = { SUPABASE_URL: "%s", SUPABASE_ANON_KEY: "%s" };\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > web/config.js'''

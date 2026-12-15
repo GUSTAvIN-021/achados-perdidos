@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #1f2937; }
+header { background: #1e3a8a; color: #fff; padding: 18px 24px 0; }
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 4px 0 14px; opacity: .8; font-size: .9rem; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab { background: transparent; color: #dbeafe; border: 0; padding: 10px 16px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: .95rem; }
+.tab.ativo { background: #f4f6f9; color: #1e3a8a; font-weight: 600; }
+main { padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+h2 { margin: 0 0 12px; }
+.barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.busca, .linha { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+input, select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+button:hover { filter: brightness(.95); }
+.primario { background: #2563eb; color: #fff; border-color: #2563eb; }
+.perigo { background: #dc2626; color: #fff; border-color: #dc2626; }
+.pequeno { padding: 4px 8px; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: .9rem; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+th { background: #e0e7ff; color: #1e3a8a; font-weight: 600; }
+tr:hover td { background: #f8fafc; }
+.contagem { color: #64748b; font-size: .85rem; margin: 6px 0; }
+.status { padding: 4px 6px; border-radius: 6px; font-weight: 600; font-size: .8rem; }
+.status-PERDIDO { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.status-ENCONTRADO { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+.status-DEVOLVIDO { background: #dcfce7; color: #166534; border-color: #86efac; }
+.aviso { margin: 14px 24px 0; padding: 12px 16px; border-radius: 8px; }
+.aviso.ok { background: #dcfce7; color: #166534; }
+.aviso.erro { background: #fee2e2; color: #991b1b; }
+.oculto { display: none !important; }
+.erro { color: #b91c1c; }
+.dica { color: #475569; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.botoes button.ativo { background: #1e3a8a; color: #fff; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: .82rem; }
+.cartao { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.cartao h3 { margin-top: 0; }
+dialog { border: 0; border-radius: 12px; padding: 20px; width: min(480px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(15,23,42,.5); }
+dialog label { display: block; margin: 10px 0 4px; font-weight: 600; font-size: .9rem; }
+dialog input, dialog select, dialog textarea { width: 100%; }
+dialog small { color: #64748b; }
+.acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+td:last-child { white-space: nowrap; }

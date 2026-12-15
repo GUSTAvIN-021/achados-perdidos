@@ -2,6 +2,7 @@
 .env
 .env.*
 *.pem
+web/config.js
 
 # Sistema
 .DS_Store
