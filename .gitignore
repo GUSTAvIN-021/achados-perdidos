@@ -1,4 +1,4 @@
-# Credenciais e configuracoes locais (nunca versionar)
+# Credenciais e configuracoes locais
 .env
 .env.*
 *.pem
